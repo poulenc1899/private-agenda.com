@@ -1,0 +1,60 @@
+name: Summon gift page – unlock / lock
+
+# Publishes the private SoundCloud playlist link for /gift/ at midnight UK time on Christmas Day 2026,
+# and removes it again on release day (6 Feb 2027). The link itself lives only in the
+# SUMMON_GIFT_PLAYLIST repository secret, so it never appears in this public repo.
+on:
+  schedule:
+    - cron: '30 23 24 12 *'   # 23:30 UTC 24 Dec → waits until 00:00 UTC, then unlocks
+    - cron: '0 0 6 2 *'       # 00:00 UTC 6 Feb → locks again
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'unlock or lock (manual runs act immediately)'
+        required: true
+        default: unlock
+        type: choice
+        options: [unlock, lock]
+
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+  AWS_DEFAULT_REGION: 'eu-west-2'
+
+jobs:
+  gift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decide what to do
+        id: plan
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "action=${{ inputs.action }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 23 24 12 *" ] && [ "$(date -u +%Y)" = "2026" ]; then
+            echo "action=unlock" >> "$GITHUB_OUTPUT"
+            # GitHub can start scheduled runs late but not early: wait for midnight if we're early.
+            target=$(date -u -d '2026-12-25T00:00:00Z' +%s); now=$(date -u +%s)
+            if [ "$now" -lt "$target" ]; then sleep $((target - now)); fi
+          elif [ "${{ github.event.schedule }}" = "0 0 6 2 *" ] && [ "$(date -u +%Y)" = "2027" ]; then
+            echo "action=lock" >> "$GITHUB_OUTPUT"
+          else
+            echo "action=none" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Unlock – publish playlist link
+        if: steps.plan.outputs.action == 'unlock'
+        env:
+          PLAYLIST: ${{ secrets.SUMMON_GIFT_PLAYLIST }}
+        run: |
+          test -n "$PLAYLIST" || { echo "SUMMON_GIFT_PLAYLIST secret is empty"; exit 1; }
+          jq -n --arg p "$PLAYLIST" '{playlist: $p}' > unlock.json
+          aws s3 cp unlock.json s3://${{ secrets.AWS_S3_BUCKET_NAME }}/gift/unlock.json \
+            --acl public-read --content-type application/json --cache-control "no-cache, max-age=0"
+
+      - name: Lock – remove playlist link
+        if: steps.plan.outputs.action == 'lock'
+        run: aws s3 rm s3://${{ secrets.AWS_S3_BUCKET_NAME }}/gift/unlock.json
+
+      - name: Invalidate CloudFront
+        if: steps.plan.outputs.action != 'none'
+        run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/gift/*"
