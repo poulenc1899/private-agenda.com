@@ -6,167 +6,256 @@ noindex: true
 title: Summon – your early listen
 ---
 {% include head.html %}
-<body class="w-100 sans-serif">
-<main class="w-100 bg-white min-vh-100">
-  <section class="w-100 ph3 pt5 pb3 tc">
-    <a href="/" title="Private Agenda" class="helvetica fw5 ttu f3 f2-ns link black dim">Private Agenda</a>
-  </section>
+<body class="gift sans-serif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 
-  <section class="w-100 ph3 pb5">
-    <div class="center tc" style="max-width: 36rem">
-      <img class="db center w-100 mb4" style="max-width: 240px" src="/assets/img/summon-wooden-stamp.png" alt="Private Agenda – Summon">
+<!-- The record: fixed backdrop, centre spindle sits on the bottom edge of the screen -->
+<div class="stage" aria-hidden="true">
+  <div class="disc">
+    <div class="disc__sheen"></div>
+  </div>
+  <div class="runout"></div>
+  <div class="label">
+    <div class="felt" id="felt"></div>
+    <div class="hole"></div>
+  </div>
+</div>
 
-      <!-- BEFORE CHRISTMAS: countdown + reminder -->
-      <div id="gift-countdown" hidden>
-        <p class="f6 ttu tracked fw6 pa-orange mb2">Your early listen</p>
-        <h1 class="f3 f2-ns fw5 lh-title mt0 mb4">Summon unlocks on Christmas Day</h1>
-        <div class="gift-clock mb4" aria-live="polite">
-          <div><span id="cd-d">–</span><small>days</small></div>
-          <div><span id="cd-h">–</span><small>hours</small></div>
-          <div><span id="cd-m">–</span><small>mins</small></div>
-          <div><span id="cd-s">–</span><small>secs</small></div>
-        </div>
-        <p class="f5 lh-copy measure center mid-gray mb4">
-          Someone has given you <i>Summon</i> on blood orange vinyl, which arrives in February.
-          From midnight on 25 December (UK time) you can listen to the whole album here, weeks before it's released.
-        </p>
+<main class="gift-ui">
+  <header class="tc">
+    <a href="/" class="mast">Private Agenda</a>
+  </header>
 
-        <button type="button" id="remind-btn" class="gift-btn">Remind me when Summon is available</button>
-        <div id="remind-options" class="mt3" hidden>
-          <p class="f6 mid-gray mb2">Add a reminder to your calendar for Christmas morning:</p>
-          <a id="remind-ics" class="gift-btn gift-btn--ghost" href="#" download="summon-early-listen.ics">Apple / Outlook calendar</a>
-          <a id="remind-google" class="gift-btn gift-btn--ghost" href="#" target="_blank" rel="noopener">Google Calendar</a>
-        </div>
-      </div>
-
-      <!-- CHRISTMAS → RELEASE: the player -->
-      <div id="gift-player" hidden>
-        <p class="f6 ttu tracked fw6 pa-orange mb2">Merry Christmas</p>
-        <h1 class="f3 f2-ns fw5 lh-title mt0 mb3">Summon, a little early</h1>
-        <p class="f5 lh-copy measure center mid-gray mb4">
-          This is just for you until the album comes out on 6 February 2027, so please keep the link to yourself.
-          Love, Martin &amp; Sean
-        </p>
-        <div id="player-slot" class="tl"></div>
-        <p id="player-wait" class="f5 mid-gray" hidden>Unwrapping… this can take a few minutes on Christmas morning. The page will update by itself.</p>
-      </div>
-
-      <!-- AFTER RELEASE -->
-      <div id="gift-released" hidden>
-        <p class="f6 ttu tracked fw6 pa-orange mb2">Out now</p>
-        <h1 class="f3 f2-ns fw5 lh-title mt0 mb4">Summon is out in the world</h1>
-        <p class="f5 lh-copy measure center mid-gray mb4">Thank you for listening early. The album is now available everywhere.</p>
-        <a class="gift-btn" href="/discography/summon/">Listen to Summon</a>
-      </div>
+  <!-- BEFORE CHRISTMAS -->
+  <section id="gift-countdown" class="panel" hidden>
+    <p class="lede">Something is waiting for you.<br>It unlocks on Christmas Day.</p>
+    <button type="button" id="remind-btn" class="btn">Remind me when Summon is available</button>
+    <div id="remind-options" hidden>
+      <p class="small">Add a reminder to your calendar for Christmas morning:</p>
+      <a id="remind-ics" class="btn btn--ghost" href="#" download="summon-early-listen.ics">Apple / Outlook calendar</a>
+      <a id="remind-google" class="btn btn--ghost" href="#" target="_blank" rel="noopener">Google Calendar</a>
     </div>
   </section>
 
-  <style>
-    [hidden] { display: none !important; }
-    .gift-clock { display: flex; justify-content: center; gap: 0.75rem; }
-    .gift-clock div { min-width: 4.6rem; padding: 0.9rem 0.4rem 0.7rem; border: 2px solid #e76b21; }
-    .gift-clock span { display: block; font-size: 2.4rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: #111; }
-    .gift-clock small { display: block; margin-top: 0.4rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #777; }
-    @media (max-width: 30em) { .gift-clock { gap: 0.4rem; } .gift-clock div { min-width: 3.9rem; } .gift-clock span { font-size: 1.9rem; } }
-    .gift-btn { display: block; width: 100%; padding: 1rem; margin-bottom: 0.75rem; font: inherit; font-size: 1.15rem;
-      color: #fff; background: #e76b21; border: 2px solid #e76b21; cursor: pointer; text-decoration: none; text-align: center; }
-    .gift-btn:hover { opacity: 0.85; }
-    .gift-btn--ghost { color: #e76b21; background: #fff; font-size: 1rem; padding: 0.75rem; }
-  </style>
+  <!-- CHRISTMAS → RELEASE -->
+  <section id="gift-player" class="panel panel--wide" hidden>
+    <p class="lede">Summon, a little early. This is just for you until 6 February, so please keep the link to yourself.<br><span class="sig">Love, Martin &amp; Sean</span></p>
+    <div id="player-slot"></div>
+    <p id="player-wait" class="small" hidden>Unwrapping… this can take a few minutes on Christmas morning. The page will update by itself.</p>
+  </section>
 
-  <script>
-  (function () {
-    var UNLOCK  = Date.parse('2026-12-25T00:00:00Z'); // midnight UK time, Christmas Day
-    var RELEASE = Date.parse('2027-02-06T00:00:00Z');
-    var PAGE_URL = 'https://private-agenda.com/gift/';
-
-    // ?now=2026-12-25T00:00:01Z lets us preview the later states; it only fakes the clock.
-    var offset = 0, fake = new URLSearchParams(location.search).get('now');
-    if (fake && !isNaN(Date.parse(fake))) offset = Date.parse(fake) - Date.now();
-    function now() { return Date.now() + offset; }
-
-    var $ = function (id) { return document.getElementById(id); };
-    var state = null, pollTimer = null;
-
-    function show(next) {
-      if (state === next) return;
-      state = next;
-      $('gift-countdown').hidden = next !== 'countdown';
-      $('gift-player').hidden = next !== 'player';
-      $('gift-released').hidden = next !== 'released';
-      if (next === 'player') loadPlayer();
-    }
-
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-    function tick() {
-      var t = now();
-      if (t >= RELEASE) return show('released');
-      if (t >= UNLOCK) return show('player');
-      show('countdown');
-      var s = Math.floor((UNLOCK - t) / 1000);
-      $('cd-d').textContent = Math.floor(s / 86400);
-      $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
-      $('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
-      $('cd-s').textContent = pad(s % 60);
-    }
-
-    // The private playlist link is only published (by a scheduled GitHub Action) at midnight on 25 Dec.
-    function loadPlayer() {
-      fetch('/gift/unlock.json?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (data) {
-          $('player-wait').hidden = true;
-          var src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(data.playlist) +
-            '&color=%23e76b21&auto_play=false&hide_related=true&show_comments=false&show_user=true' +
-            '&show_reposts=false&show_teaser=false&visual=false&show_artwork=true';
-          $('player-slot').innerHTML = '';
-          var f = document.createElement('iframe');
-          f.title = 'Summon by Private Agenda';
-          f.width = '100%'; f.height = '450'; f.scrolling = 'no'; f.frameBorder = 'no';
-          f.allow = 'autoplay'; f.src = src;
-          $('player-slot').appendChild(f);
-        })
-        .catch(function () {
-          $('player-wait').hidden = false;
-          clearTimeout(pollTimer);
-          pollTimer = setTimeout(loadPlayer, 30000);
-        });
-    }
-
-    // Calendar reminder: 09:00–09:30 on Christmas morning in the visitor's own time zone.
-    var title = 'Listen to Summon by Private Agenda';
-    var details = 'Your early listen of Summon is ready: ' + PAGE_URL;
-    var ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Private Agenda//Summon gift//EN', 'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT',
-      'UID:summon-early-listen-2026@private-agenda.com',
-      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
-      'DTSTART:20261225T090000', 'DTEND:20261225T093000',
-      'SUMMARY:' + title,
-      'DESCRIPTION:' + details,
-      'URL:' + PAGE_URL,
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM',
-      'END:VEVENT', 'END:VCALENDAR'
-    ].join('\r\n');
-    $('remind-ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-    $('remind-google').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      '&text=' + encodeURIComponent(title) +
-      '&dates=20261225T090000/20261225T093000' +
-      '&details=' + encodeURIComponent(details) +
-      '&location=' + encodeURIComponent(PAGE_URL);
-    $('remind-btn').addEventListener('click', function () {
-      $('remind-options').hidden = false;
-      this.hidden = true;
-      if (window.gtag) gtag('event', 'gift_remind_open');
-    });
-    ['remind-ics', 'remind-google'].forEach(function (id) {
-      $(id).addEventListener('click', function () { if (window.gtag) gtag('event', 'gift_remind_add', { method: id }); });
-    });
-
-    tick();
-    setInterval(tick, 1000);
-  })();
-  </script>
+  <!-- AFTER RELEASE -->
+  <section id="gift-released" class="panel" hidden>
+    <p class="lede">Thank you for listening early. Summon is now out in the world.</p>
+    <a class="btn" href="/discography/summon/">Listen to Summon</a>
+  </section>
 </main>
+
+<style>
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: #0a0605; color: #fff; }
+
+  /* --R: centre-label radius. The disc always covers the whole screen (close-up). */
+  .gift { --R: min(44vw, 30vh, 330px); }
+  .gift.is-player { --R: min(40vw, 21vh, 330px); }
+  .stage { position: fixed; inset: 0; overflow: hidden; background: #0a0605; z-index: 0; }
+  .disc, .runout, .label {
+    position: absolute; left: 50%; top: 100%; border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .disc {
+    --D: max(calc(var(--R) * 6), calc(100vw + 200vh));
+    width: var(--D); height: var(--D);
+    background:
+      /* fine grooves */
+      repeating-radial-gradient(circle at 50% 50%,
+        rgba(60, 8, 0, .20) 0 1px, rgba(255, 190, 140, .05) 1px 2px, rgba(0,0,0,0) 2px 3.2px),
+      /* gaps between tracks: slightly smoother, lighter bands */
+      radial-gradient(circle at 50% 50%,
+        transparent 0 calc(var(--R) * 1.55), rgba(255,170,110,.10) calc(var(--R) * 1.57) calc(var(--R) * 1.6), transparent calc(var(--R) * 1.62),
+        transparent calc(var(--R) * 1.98), rgba(255,170,110,.09) calc(var(--R) * 2.0) calc(var(--R) * 2.03), transparent calc(var(--R) * 2.05),
+        transparent calc(var(--R) * 2.36), rgba(255,170,110,.08) calc(var(--R) * 2.38) calc(var(--R) * 2.41), transparent calc(var(--R) * 2.43),
+        transparent calc(var(--R) * 2.72), rgba(255,170,110,.08) calc(var(--R) * 2.74) calc(var(--R) * 2.77), transparent calc(var(--R) * 2.79)),
+      /* translucent blood orange body, deeper towards the edge */
+      radial-gradient(circle at 50% 50%, #ff7a2a 0, #f0550f 18%, #d23e08 40%, #a92a05 65%, #6d1603 100%);
+  }
+  /* light catching the grooves: two soft beams, like a lamp over the turntable */
+  .disc__sheen {
+    position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; opacity: .85;
+    background: conic-gradient(from -8deg at 50% 50%,
+      transparent 0deg, rgba(255,215,170,.28) 14deg, rgba(255,240,215,.55) 19deg, rgba(255,215,170,.22) 25deg, transparent 42deg,
+      transparent 300deg, rgba(255,215,170,.18) 322deg, rgba(255,235,205,.36) 328deg, rgba(255,215,170,.14) 334deg, transparent 350deg);
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes drift { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+  @media (prefers-reduced-motion: reduce) { .disc__sheen { animation: none; } }
+  /* smooth run-out area around the label */
+  .runout {
+    width: calc(var(--R) * 2.5); height: calc(var(--R) * 2.5);
+    background:
+      repeating-radial-gradient(circle, rgba(70,10,0,.10) 0 1px, transparent 1px 7px),
+      radial-gradient(circle, #ff7a2a 0, #ea520f 70%, #dc480b 100%);
+    box-shadow: 0 0 0 1px rgba(90,15,0,.35), inset 0 0 calc(var(--R) * .15) rgba(120,25,0,.35);
+  }
+  .label {
+    width: calc(var(--R) * 2); height: calc(var(--R) * 2);
+    background: url("/assets/img/summon-label.webp") center / cover no-repeat;
+    box-shadow: 0 0 calc(var(--R) * .04) rgba(0,0,0,.5);
+  }
+  .hole {
+    position: absolute; left: 50%; top: 50%; width: calc(var(--R) * .14); height: calc(var(--R) * .14);
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle, #050303 55%, #2a1a14 70%, #050303 100%);
+  }
+
+  /* felt-tip writing on the label (top half only is on screen) */
+  .felt {
+    position: absolute; left: 50%; top: calc(var(--R) * .40); width: calc(var(--R) * 1.5);
+    transform: translateX(-50%) rotate(-5deg); text-align: center;
+    font-family: "Permanent Marker", "Marker Felt", cursive; color: #f2ede3;
+    line-height: 1.05; text-shadow: 0 0 1px rgba(242,237,227,.6);
+    opacity: .93; letter-spacing: .01em;
+  }
+  .felt .l1 { font-size: calc(var(--R) * .17); }
+  .felt .l2 { font-size: calc(var(--R) * .23); margin-top: calc(var(--R) * .02); }
+  .felt .ch { display: inline-block; width: .62em; }
+  .felt .sep { display: inline-block; width: .3em; }
+
+  /* foreground UI */
+  .gift-ui { position: relative; z-index: 1; min-height: 100vh; box-sizing: border-box;
+    padding: 2.5rem 1.25rem calc(var(--R) + 1.5rem); display: flex; flex-direction: column; align-items: center; }
+  .mast { font-family: helvetica, arial, sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .02em;
+    font-size: 1.1rem; color: #fff; text-decoration: none; opacity: .92; }
+  .panel { width: 100%; max-width: 26rem; margin-top: 18vh; text-align: center; }
+  .panel--wide { max-width: 34rem; margin-top: 6vh; }
+  .lede { font-size: 1.15rem; line-height: 1.5; margin: 0 0 1.5rem; text-shadow: 0 1px 12px rgba(60,10,0,.6); }
+  .sig { display: inline-block; margin-top: .4rem; opacity: .85; }
+  .small { font-size: .9rem; margin: .25rem 0 .75rem; opacity: .9; text-shadow: 0 1px 8px rgba(60,10,0,.6); }
+  .btn { display: block; box-sizing: border-box; width: 100%; padding: .95rem 1rem; margin-bottom: .7rem;
+    font: inherit; font-size: 1rem; color: #fff; background: rgba(15,6,3,.55); border: 1.5px solid rgba(255,255,255,.85);
+    cursor: pointer; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .btn:hover { background: rgba(15,6,3,.75); }
+  .btn--ghost { background: rgba(255,255,255,.12); font-size: .95rem; padding: .75rem 1rem; }
+  #player-slot iframe { display: block; width: 100%; border: 0; box-shadow: 0 10px 40px rgba(40,5,0,.5); }
+  @media (max-height: 640px) { .panel { margin-top: 6vh; } }
+</style>
+
+<script>
+(function () {
+  var UNLOCK  = Date.parse('2026-12-25T00:00:00Z'); // midnight UK time, Christmas Day
+  var RELEASE = Date.parse('2027-02-06T00:00:00Z');
+  var PAGE_URL = 'https://private-agenda.com/gift/';
+
+  // ?now=2026-12-25T00:00:01Z previews later states; it only fakes the clock.
+  var offset = 0, fake = new URLSearchParams(location.search).get('now');
+  if (fake && !isNaN(Date.parse(fake))) offset = Date.parse(fake) - Date.now();
+  function now() { return Date.now() + offset; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = null, pollTimer = null, lastFelt = '';
+
+  // Handwriting: each character gets its own small, fixed wobble so it looks hand-drawn.
+  function wobble(i, salt) {
+    var x = Math.sin((i + 1) * 12.9898 + salt * 78.233) * 43758.5453; return x - Math.floor(x);
+  }
+  function hand(text, salt) {
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (c === ' ') { out += '<span class="sep"> </span>'; continue; }
+      var rot = (wobble(i, salt) - .5) * 9, dy = (wobble(i, salt + 3) - .5) * .12;
+      var cls = /[0-9]/.test(c) ? 'ch' : '';
+      out += '<span class="' + cls + '" style="display:inline-block;transform:translateY(' + dy.toFixed(3) +
+        'em) rotate(' + rot.toFixed(1) + 'deg)">' + c + '</span>';
+    }
+    return out;
+  }
+  function felt(l1, l2) {
+    var key = l1 + '|' + l2;
+    if (key === lastFelt) return;
+    lastFelt = key;
+    $('felt').innerHTML = '<div class="l1">' + hand(l1, 1) + '</div><div class="l2">' + hand(l2, 2) + '</div>';
+  }
+
+  function show(next) {
+    if (state === next) return;
+    state = next;
+    document.body.classList.toggle('is-player', next === 'player');
+    $('gift-countdown').hidden = next !== 'countdown';
+    $('gift-player').hidden = next !== 'player';
+    $('gift-released').hidden = next !== 'released';
+    if (next === 'player') { felt('Merry', 'Christmas'); loadPlayer(); }
+    if (next === 'released') felt('out', 'now');
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var t = now();
+    if (t >= RELEASE) return show('released');
+    if (t >= UNLOCK) return show('player');
+    show('countdown');
+    var s = Math.floor((UNLOCK - t) / 1000), d = Math.floor(s / 86400);
+    felt(d === 1 ? '1 day' : d + ' days',
+         pad(Math.floor(s % 86400 / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60));
+  }
+
+  // The private playlist link is only published (by a scheduled GitHub Action) at midnight on 25 Dec.
+  function loadPlayer() {
+    fetch('/gift/unlock.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        $('player-wait').hidden = true;
+        var src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(data.playlist) +
+          '&color=%23e76b21&auto_play=false&hide_related=true&show_comments=false&show_user=true' +
+          '&show_reposts=false&show_teaser=false&visual=false&show_artwork=true';
+        $('player-slot').innerHTML = '';
+        var f = document.createElement('iframe');
+        f.title = 'Summon by Private Agenda';
+        f.height = '400'; f.scrolling = 'no'; f.allow = 'autoplay'; f.src = src;
+        $('player-slot').appendChild(f);
+      })
+      .catch(function () {
+        $('player-wait').hidden = false;
+        clearTimeout(pollTimer);
+        pollTimer = setTimeout(loadPlayer, 30000);
+      });
+  }
+
+  // Calendar reminder: 09:00–09:30 on Christmas morning in the visitor's own time zone.
+  var title = 'Listen to Summon by Private Agenda';
+  var details = 'Your early listen of Summon is ready: ' + PAGE_URL;
+  var ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Private Agenda//Summon gift//EN', 'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:summon-early-listen-2026@private-agenda.com',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+    'DTSTART:20261225T090000', 'DTEND:20261225T093000',
+    'SUMMARY:' + title,
+    'DESCRIPTION:' + details,
+    'URL:' + PAGE_URL,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  $('remind-ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  $('remind-google').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(title) +
+    '&dates=20261225T090000/20261225T093000' +
+    '&details=' + encodeURIComponent(details) +
+    '&location=' + encodeURIComponent(PAGE_URL);
+  $('remind-btn').addEventListener('click', function () {
+    $('remind-options').hidden = false;
+    this.hidden = true;
+    if (window.gtag) gtag('event', 'gift_remind_open');
+  });
+  ['remind-ics', 'remind-google'].forEach(function (id) {
+    $(id).addEventListener('click', function () { if (window.gtag) gtag('event', 'gift_remind_add', { method: id }); });
+  });
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 </body>
 </html>
